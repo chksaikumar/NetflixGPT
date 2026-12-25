@@ -1,30 +1,18 @@
+import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { API_OPTIONS } from "../../utils/TMDB";
+import { pickTrailer } from "../../utils/trailer";
 import { setTrailerVideo } from "../Redux/Store/moviesSlice";
-import { useEffect } from "react";
 
-const userTrailer = (movieId) => {
-  const dispach = useDispatch();
-
-  const getMovieVideo = async () => {
-    const Trailer = await fetch(
-      `
-https://api.themoviedb.org/3/movie/${movieId}/videos`,
-      API_OPTIONS
-    );
-    const trailerVideo = await Trailer.json();
-
-    const video = trailerVideo.results.filter((video) => video.type === " ");
-    const finalTrailer = trailerVideo.length
-      ? video[0]
-      : trailerVideo.results[0];
-
-    dispach(setTrailerVideo(finalTrailer));
-  };
+const useTrailer = (movieId) => {
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    getMovieVideo();
-  }, []);
+    fetch(`https://api.themoviedb.org/3/movie/${movieId}/videos`, API_OPTIONS)
+      .then((res) => res.json())
+      .then((json) => dispatch(setTrailerVideo(pickTrailer(json.results))))
+      .catch(() => dispatch(setTrailerVideo(null)));
+  }, [movieId, dispatch]);
 };
 
-export default userTrailer;
+export default useTrailer;

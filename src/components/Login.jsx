@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Header from "./Header";
 import { checkvalidationData } from "../utils/Validate.js";
 import { auth } from "../utils/firebase.js";
@@ -11,7 +11,8 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { addUser } from "./Redux/Store/UserSlice.js";
 
-import { PHOTOURL } from "../utils/data.js";
+import { GUEST, setGuest } from "../utils/data.js";
+import PosterWall from "./PosterWall";
 export const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -20,6 +21,12 @@ export const Login = () => {
   const name = useRef(null);
   const [Errormessage, setErrormessage] = useState(null);
   const [issigin, setsigin] = useState(true);
+
+  const lookAround = () => {
+    setGuest(true);
+    dispatch(addUser(GUEST));
+    navigate("/browse");
+  };
 
   const HandleSignUP = () => {
     setsigin(!issigin);
@@ -45,7 +52,6 @@ export const Login = () => {
           if (user) {
             updateProfile(auth.currentUser, {
               displayName: name.current.value,
-              photoURL: PHOTOURL,
             })
               .then(() => {
                 // After profile updated
@@ -60,8 +66,7 @@ export const Login = () => {
                 );
               })
               .catch((error) => {
-                console.log(error);
-                navigate("/error");
+                setErrormessage(error.message);
               });
           }
         })
@@ -101,90 +106,25 @@ export const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-black">
+    <main className="door">
       <Header />
+      <PosterWall />
+      <form className="panel" onSubmit={(e) => { e.preventDefault(); handelButtonClick(); }}>
+        <h1>Four lists of films and a trailer that starts by itself</h1>
+        <button type="button" className="go" onClick={lookAround}>Look around as a guest</button>
+        <p className="or">{issigin ? "Or sign in with an account you made here" : "Or create an account for this demo"}</p>
 
-      <div className="absolute inset-0">
-        <img
-          className="h-full w-full object-cover opacity-50"
-          src="https://assets.nflxext.com/ffe/siteui/vlv3/9390f6f6-cf80-4bc9-8981-8c2cc8adf98a/web/US-en-20250421-TRIFECTA-perspective_d267de16-c801-48de-9014-f47514040d8b_large.jpg"
-          alt="Background"
-        />
-      </div>
-
-      <div className="relative z-10 flex items-center justify-center min-h-screen p-4">
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          className="w-full max-w-md md:max-w-lg lg:max-w-md bg-black/80 text-white p-8 md:p-10 rounded-lg flex flex-col space-y-6"
-        >
-          <h1 className="text-2xl md:text-3xl font-bold mb-4 text-center">
-            {issigin ? "Sign In" : "Sign Up"}
-          </h1>
-
-          {!issigin && (
-            <input
-              ref={name}
-              type="text"
-              placeholder="Full Name"
-              className="p-3 rounded bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
-              required
-            />
-          )}
-
-          <input
-            ref={email}
-            type="email"
-            placeholder="Email Address"
-            className="p-3 rounded bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
-            required
-          />
-
-          <input
-            ref={password}
-            type="password"
-            placeholder="Password"
-            className="p-3 rounded bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-red-500"
-            required
-          />
-
-          {Errormessage && (
-            <p className="text-sm text-red-500 text-center">{Errormessage}</p>
-          )}
-
-          <button
-            className="w-full py-3 bg-red-600 rounded font-bold hover:bg-red-700 transition text-white"
-            onClick={handelButtonClick}
-          >
-            {issigin ? "Sign In" : "Sign Up"}
-          </button>
-
-          <div className="text-center text-sm text-gray-400 mt-2">
-            {issigin ? (
-              <>
-                <span>New to Netflix? </span>
-                <button
-                  type="button"
-                  onClick={HandleSignUP}
-                  className="text-white hover:underline ml-1"
-                >
-                  Sign up now
-                </button>
-              </>
-            ) : (
-              <>
-                <span>Already registered? </span>
-                <button
-                  type="button"
-                  onClick={HandleSignUP}
-                  className="text-white hover:underline ml-1"
-                >
-                  Sign In
-                </button>
-              </>
-            )}
-          </div>
-        </form>
-      </div>
-    </div>
+        {!issigin && <label>Full name<input ref={name} type="text" autoComplete="name" required /></label>}
+        <label>Email<input ref={email} type="email" autoComplete="email" required /></label>
+        <label>Password<input ref={password} type="password" autoComplete={issigin ? "current-password" : "new-password"} required /></label>
+        {Errormessage && <p className="problem" role="alert">{Errormessage}</p>}
+        <button className="quiet">{issigin ? "Sign in" : "Create account"}</button>
+        <p>
+          {issigin ? "No account yet? " : "Already registered? "}
+          <button type="button" className="link" onClick={HandleSignUP}>{issigin ? "Create one" : "Sign in"}</button>
+        </p>
+        <p className="note">A practice project by Saikumar Chinthakayala. It is not connected to Netflix, so don't use your Netflix password here.</p>
+      </form>
+    </main>
   );
 };

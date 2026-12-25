@@ -1,22 +1,18 @@
-import React from "react";
-import VideoContainer from "./maicontainer/VideoContainer";
-import SecondaryContainer from "./SecondaryContainer";
 import { useSelector } from "react-redux";
 import TitleInfo from "./maicontainer/TitleInfo";
+import VideoContainer from "./maicontainer/VideoContainer";
 
 const MainContainer = () => {
-  const Movies = useSelector((store) => store.movies?.nowPlayingMovies);
-  //known as early return
-  if (Movies == null) return;
-  const mainMovie = Movies[0];
+  const films = useSelector((store) => store.movies?.nowPlayingMovies);
+  if (films == null) return <div className="stage waiting"><p>Loading films.</p></div>;
+  if (!films.length) return <div className="stage waiting"><p>The film lists didn't load. Check your connection and refresh.</p></div>;
 
-  const { original_title, overview, id } = mainMovie;
-
+  const film = films[0];
   return (
-    <>
-      <TitleInfo title={original_title} info={overview} />
-      <VideoContainer movieId={id} />
-    </>
+    <section className="stage">
+      <VideoContainer film={film} />
+      <TitleInfo film={film} />
+    </section>
   );
 };
 

@@ -1,25 +1,22 @@
-import React from "react";
 import { useSelector } from "react-redux";
 import useTrailer from "../Hooks/useTrailer";
-import TitleInfo from "./TitleInfo";
 
-const VideoContainer = ({ movieId }) => {
-  useTrailer(movieId);
+const VideoContainer = ({ film }) => {
+  useTrailer(film.id);
   const trailer = useSelector((store) => store.movies?.TrailerVideo);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <div className="relative w-full h-screen ">
-      {/* YouTube Iframe - Autoplay, No Controls */}
-      <iframe
-        className="w-full h-full  object-cover pointer-events-none"
-        src={`https://www.youtube.com/embed/${trailer?.key}?autoplay=1&mute=1&controls=0&showinfo=0&modestbranding=1&loop=1&playlist=${trailer?.key}`}
-        title="Netflix Trailer"
-        allow="autoplay; encrypted-media"
-        allowFullScreen
-      ></iframe>
-
-      {/* Dark Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent"></div>
+    <div className="screen">
+      {film.backdrop_path && <img src={`https://image.tmdb.org/t/p/w1280${film.backdrop_path}`} alt="" />}
+      {trailer && !still && (
+        <iframe
+          src={`https://www.youtube.com/embed/${trailer.key}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailer.key}`}
+          title={`${film.title} trailer`}
+          allow="autoplay; encrypted-media"
+          tabIndex={-1}
+        />
+      )}
     </div>
   );
 };

@@ -3,25 +3,17 @@ import MovieList from "./secondaryContainer/MovieList";
 
 const SecondaryContainer = () => {
   const movies = useSelector((store) => store.movies);
-
-  const movieSections = [
-    { title: "Now Playing", movies: movies?.nowPlayingMovies },
-    { title: "Popular", movies: movies?.popularMovies },
-    { title: "Upcoming", movies: movies?.upcomingMovies },
-    { title: "Top Rated", movies: movies?.TopratedMovies },
-    // Add more as needed
+  const rows = [
+    ["Now Playing", movies?.nowPlayingMovies],
+    ["Popular", movies?.popularMovies],
+    ["Upcoming", movies?.upcomingMovies],
+    ["Top Rated", movies?.TopratedMovies],
   ];
 
   return (
-    <div className="bg-black text-white p-4 space-y-6">
-      <div className="relative -top-50">
-        {movieSections.map(
-          ({ title, movies }) =>
-            movies?.length > 0 && (
-              <MovieList key={title} title={title} movies={movies} />
-            )
-        )}
-      </div>
+    <div className="rows">
+      {rows.map(([title, films]) => films?.length > 0 && <MovieList key={title} title={title} movies={films} />)}
+      <p className="note">Film details and pictures come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. A practice project, not connected to Netflix.</p>
     </div>
   );
 };

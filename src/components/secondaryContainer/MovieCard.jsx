@@ -1,16 +1,9 @@
-import React from "react";
-
-const MovieCard = ({ posterPath, title }) => {
-  if (!posterPath) return null;
-
+const MovieCard = ({ movie, index }) => {
+  if (!movie.poster_path) return null;
   return (
-    <div className="w-[150px] md:w-[180px] flex-shrink-0 hover:scale-105 transition-transform duration-300">
-      <img
-        className="rounded-lg w-full h-auto object-cover"
-        src={`https://image.tmdb.org/t/p/w500${posterPath}`}
-        alt={title}
-      />
-    </div>
+    <a className="film" style={{ "--i": Math.min(index, 9) }} href={`https://www.themoviedb.org/movie/${movie.id}`} target="_blank" rel="noreferrer">
+      <img loading="lazy" width="342" height="513" src={`https://image.tmdb.org/t/p/w342${movie.poster_path}`} alt={movie.title} />
+    </a>
   );
 };
 

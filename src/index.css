@@ -1,1 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap");
 @import "tailwindcss";
+
+:root { --ink: #120b2b; --violet: #4b2a8c; --lilac: #ab9cf0; --sand: #e4bd7d; --paper: #f4f0ff; --ease: cubic-bezier(0.2, 0.9, 0.25, 1); }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: "Familjen Grotesk", system-ui, sans-serif; overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--sand); outline-offset: 3px; }
+button { cursor: pointer; }
+
+.top { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 18px clamp(16px, 4vw, 56px); background: linear-gradient(rgb(18 11 43 / 0.9), transparent); }
+.top nav { display: flex; gap: 22px; } .top nav a:hover { color: var(--sand); }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; }
+.wordmark svg { width: 30px; fill: var(--lilac); animation: spool 9s linear infinite; } .wordmark .hole { fill: var(--ink); }
+@keyframes spool { to { rotate: 360deg; } }
+.who { margin-left: auto; display: flex; align-items: center; gap: 12px; } .who span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--sand); color: var(--ink); font-weight: 700; } .who button { padding: 8px 4px; text-decoration: underline; }
+
+.door { position: relative; min-height: 100dvh; display: grid; align-items: center; padding: 96px clamp(16px, 7vw, 110px) 40px; overflow: hidden; isolation: isolate; }
+.wall { position: absolute; inset: 0; z-index: -1; perspective: 1100px; overflow: hidden; }
+.wall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 12%, rgb(18 11 43 / 0.72) 45%, rgb(18 11 43 / 0.12)); }
+.wall-tilt { position: absolute; inset: -40% -12% -40% 18%; display: flex; gap: 18px; transform: rotateX(16deg) rotateY(-20deg) rotateZ(9deg); }
+.reel { flex: 1; display: flex; flex-direction: column; height: max-content; animation: run var(--t) linear infinite; }
+.reel:nth-child(even) { animation-direction: reverse; }
+.reel svg { width: 100%; margin-bottom: 18px; fill: var(--ink); }
+@keyframes run { to { transform: translateY(-50%); } }
+.panel { width: min(430px, 100%); display: grid; gap: 14px; animation: rise 0.7s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.panel h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
+.panel label { display: grid; gap: 5px; font-weight: 500; }
+.panel input { padding: 12px 14px; border-radius: 8px; background: var(--paper); color: var(--ink); }
+.go, .quiet { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 700; text-align: center; transition: transform 0.25s var(--ease), background 0.2s; }
+.go { background: var(--sand); color: var(--ink); } .quiet { background: rgb(74 46 140 / 0.9); color: var(--paper); }
+.go:hover, .quiet:hover { transform: translateY(-2px); } .go:active, .quiet:active { transform: scale(0.96); }
+.or { margin-top: 10px; font-weight: 500; } .link { font-weight: 700; text-decoration: underline; }
+.note { color: #cbc2ea; font-size: 0.95rem; line-height: 1.45; } .problem { padding: 10px 14px; border-radius: 8px; background: #6b1c39; }
+
+.stage { position: relative; height: min(100dvh, 62vw); min-height: 560px; overflow: hidden; } .waiting { display: grid; place-items: center; }
+.screen { position: absolute; inset: 0; animation: open 1.3s var(--ease); }
+@keyframes open { from { clip-path: inset(48% 0); } to { clip-path: inset(0); } }
+.screen img, .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.screen iframe { left: 50%; top: 50%; right: auto; bottom: auto; width: max(100%, 178dvh); height: max(100%, 56.25vw); transform: translate(-50%, -50%) scale(1.18); animation: arrive 1.2s 5s both; }
+@keyframes arrive { from { opacity: 0; } }
+.screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(80deg, rgb(18 11 43 / 0.92) 8%, transparent 62%), linear-gradient(0deg, var(--ink), transparent 38%); }
+.headline { position: absolute; left: clamp(16px, 4vw, 56px); right: 16px; bottom: 90px; max-width: 600px; display: grid; gap: 16px; animation: rise 0.8s 0.5s var(--ease) both; }
+.headline h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.headline p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; } .headline div { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.rows { position: relative; display: grid; gap: 30px; padding-bottom: 48px; } .rows .note { padding: 0 clamp(16px, 4vw, 56px); max-width: 80ch; }
+.row { min-width: 0; scroll-margin-top: 20px; } .row h2 { padding: 0 clamp(16px, 4vw, 56px); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.strip { display: flex; gap: 14px; overflow-x: auto; padding: 14px clamp(16px, 4vw, 56px) 20px; perspective: 1000px; scrollbar-width: thin; scrollbar-color: var(--violet) transparent; }
+.film { flex: none; width: clamp(128px, 13vw, 190px); border-radius: 8px; opacity: 0; transform: rotateY(-75deg); transform-origin: 0 50%; transition: transform 0.7s var(--ease), opacity 0.4s; transition-delay: calc(var(--i) * 65ms); }
+.film img { width: 100%; height: auto; border-radius: 8px; background: var(--violet); transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+.row.seen .film { opacity: 1; transform: none; } .film:hover img { transform: translateY(-8px); box-shadow: 0 16px 34px rgb(0 0 0 / 0.55); }
+
+@media (max-width: 760px) { .top nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 0.95rem; } .wall::after { background: rgb(18 11 43 / 0.78); } .wall-tilt { inset: -30% -40%; } .stage { height: 82dvh; } .headline { bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .film { opacity: 1; transform: none; } }

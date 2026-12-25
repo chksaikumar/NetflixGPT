@@ -1,20 +1,14 @@
-import React from "react";
+import { useSelector } from "react-redux";
 
-const TitleInfo = ({ title, info }) => {
+const TitleInfo = ({ film }) => {
+  const trailer = useSelector((store) => store.movies?.TrailerVideo);
   return (
-    <div className="absolute bottom-70 left-12 text-white max-w-xl z-20 space-y-5">
-      <h1 className="text-6xl font-extrabold drop-shadow-lg">{title}</h1>
-      <p className="text-lg text-gray-200 drop-shadow-md line-clamp-3">
-        {info}
-      </p>
-
-      <div className="flex space-x-4">
-        <button className="bg-white text-black font-semibold py-2 px-6 rounded hover:bg-gray-300 transition">
-          ▶ Play
-        </button>
-        <button className="bg-gray-700 bg-opacity-70 text-white font-semibold py-2 px-6 rounded hover:bg-opacity-90 transition">
-          ℹ Info
-        </button>
+    <div className="headline">
+      <h1>{film.title}</h1>
+      <p>{film.overview}</p>
+      <div>
+        {trailer && <a className="go" href={`https://www.youtube.com/watch?v=${trailer.key}`} target="_blank" rel="noreferrer">Play with sound</a>}
+        <a className="quiet" href={`https://www.themoviedb.org/movie/${film.id}`} target="_blank" rel="noreferrer">More about it</a>
       </div>
     </div>
   );
